@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Noto Sans',sans-serif;background:#0b0e14;color:#e6edf3}
+#app{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px;gap:16px}
+header,footer{width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(20px,4vw,28px)}
+main{width:100%;max-width:640px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.hud{width:100%;display:flex;justify-content:space-between;background:#121826;border:1px solid #1f2636;border-radius:16px;padding:12px 16px}
+.card{width:100%;background:#0f1422;border:1px solid #1f2636;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#promptWord{font-weight:800;letter-spacing:.6px;font-size:clamp(28px,8vw,48px)}
+#colorBox{width:min(70vw,320px);height:min(40vh,260px);border-radius:20px;border:2px solid #1f2636;transition:transform .12s}
+#colorBox:active{transform:scale(.98)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button{border:0;border-radius:14px;padding:12px 18px;background:#1a2336;color:#e6edf3;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.hidden{display:none}
+#message{padding:14px 18px;border-radius:14px;background:#152035;border:1px solid #243455}

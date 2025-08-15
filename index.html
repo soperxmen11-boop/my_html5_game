@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Match - HTML5 Game</title>
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Color Match</h1>
+      <button id="installBtn" hidden>تثبيت اللعبة</button>
+    </header>
+
+    <main>
+      <div class="hud">
+        <div>النقاط: <span id="score">0</span></div>
+        <div>الوقت: <span id="time">30</span>s</div>
+      </div>
+
+      <div class="card">
+        <div id="promptWord">BLUE</div>
+        <div id="colorBox"></div>
+        <div class="actions">
+          <button id="btnYes">مطابق</button>
+          <button id="btnNo">غير مطابق</button>
+        </div>
+      </div>
+
+      <div id="message" class="hidden"></div>
+    </main>
+
+    <footer>
+      <small>Made with HTML/CSS/JS — PWA</small>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    // PWA install prompt
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', async () => {
+      installBtn.hidden = true;
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      }
+    });
+  </script>
+</body>
+</html>
