@@ -1,6 +1,6 @@
 {
-  "name": "Color Match",
-  "short_name": "Colors",
+  "name": "Color Match v2",
+  "short_name": "Colors v2",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0b0e14",
